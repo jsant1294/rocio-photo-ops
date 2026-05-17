@@ -1,62 +1,52 @@
-# Rocio Photo Ops AI — Phase 4 (FULL)
+# Rocio Photo Ops AI — Phase 4.5
 
-The complete AI-native photography operating system for Rocio's studio.
+Phase 4 + AI Effects + Recent Projects.
 
-## What's new in this build (Phase 4.2-4.4 merged)
+## What's new
 
-🎯 **Cull-to-target** — type a target number ("80 photos"), AI picks the strongest with timeline distribution.
+### AI Effects Panel (right sidebar)
+- **Remove BG** — BiRefNet, transparent PNG output
+- **Relight** — Magic Image Refiner, fixes uneven/dark lighting
+- **Replace Sky** — 6 preset skies (Golden Sunset, Clear Blue, Dramatic Storm, Pastel Dawn, Starry Night, Rainbow)
 
-🎨 **Color Match** — pick any photo as reference, match the rest of the shoot to its color feel. Local, free, instant.
+Each runs via Replicate, ~$0.005-0.02 per call, results cached.
+Download button shows the processed result.
 
-⚖️ **Authentic ↔ Editorial master slider** — one slider pulls all the others toward "documentary" or "polished."
-
-💧 **Watermark Studio** — design your watermark once, apply on export. Text, color, position, opacity, shadow.
-
-📋 **Burst Viewer** — when AI Cull groups photos into a burst, click "Burst (N)" to compare them side-by-side.
-
-🌅 **Genre auto-detection** — when you open a folder, AI guesses the shoot mode from the photos. You confirm or override.
-
-⭐ **Auto-Star from AI** — one click converts AI Cull scores into star ratings (90+ = 5★, 75+ = 4★, etc.)
+### Recent Projects (folder picker)
+- Last 10 opened folders saved to localStorage
+- One-click reopen
+- Survives browser refresh
+- Native folder picker hint button (browsers limit full path access)
 
 ## Setup
+
+Same as Phase 4 — `.env.local` with `REPLICATE_API_TOKEN`.
 
 ```
 npm install
 npm run dev
 ```
 
-`.env.local` must have your Replicate token from Phase 4.1.
+## Usage
 
-## Workflow
+1. Open a photo
+2. In the right sidebar, find the **AI Effects** card (between Color Match and Cull Decision)
+3. Click **Remove BG**, **Relight**, or **Replace Sky → pick preset**
+4. Wait 10-30 seconds (depending on model)
+5. Result appears in the card with Download button
 
-1. Open Folder → AI auto-suggests shoot mode → confirm
-2. AI Cull → reviews 676 photos, scores them, finds duplicates, groups bursts
-3. Cull to Target → "give me 80" → AI picks the spread
-4. Pick a hero, set as Color Match reference, "Match all"
-5. Process select photos with AI Retouch
-6. Watermark Studio → design watermark
-7. Export → choose scope + watermark toggle
+## Costs
 
-## Sidebar tools
+- Background removal: ~$0.005 per photo
+- Relight: ~$0.015 per photo
+- Sky replace: ~$0.02 per photo
 
-- **Watermark Studio** — design watermark
-- **Cull to Target** — N best photos with narrative arc
-- **Auto-Star from AI** — score → stars
+All results cached — second click on same photo is instant and free.
 
-## Architecture additions
+## What's still pending (Phase 5)
 
-```
-+ /api/ai/color-match        Local LAB-space color transfer
-+ /api/ai/cull-to-target     Distributed-timeline N selection
-+ /api/ai/detect-mode        Heuristic genre detector
-+ Components: cull-to-target-dialog, color-match-panel, watermark-studio, burst-viewer
-+ Adjustments: styleSpectrum (Authentic ↔ Editorial master)
-```
-
-## What's NOT in this phase
-
-C2PA Content Credentials — pushed to Phase 4.5 (needs a proper Rust binding). Coming next session.
-
-## Phase 5 preview
-
-Supabase persistence — projects survive refresh, recent projects sidebar, custom user-saved presets.
+- C2PA Content Credentials (signing on export)
+- Real Supabase backend (replaces localStorage)
+- Smart search (pgvector)
+- Marketing AI (bilingual captions)
+- Multi-tenant / SaaS

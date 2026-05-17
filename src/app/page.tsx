@@ -8,7 +8,8 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import Editor from "@/components/editor";
 import ThumbnailStrip from "@/components/thumbnail-strip";
-import FolderPicker from "@/components/folder-picker";
+import FolderPicker, { addRecentProject } from "@/components/folder-picker";
+import AiEffectsPanel from "@/components/ai-effects-panel";
 import FilterBar from "@/components/filter-bar";
 import StarRating from "@/components/star-rating";
 import MetadataPanel from "@/components/metadata-panel";
@@ -87,6 +88,7 @@ export default function Home() {
       store.setFromFiles(data.files);
       const name = folderPath.split("/").filter(Boolean).pop() || "Session";
       setFolderName(name);
+      addRecentProject(folderPath);
 
       const samples = data.files.slice(0, 6).map((f: { path: string; isRaw: boolean }) => ({ path: f.path, isRaw: f.isRaw }));
       try {
@@ -527,6 +529,8 @@ export default function Home() {
                   onMatchCurrent={handleMatchCurrent}
                   onMatchAll={handleMatchAll}
                 />
+
+                <AiEffectsPanel activeFilePath={active.path} disabled={!active} />
 
                 <div>
                   <p className="text-xs text-white/40 mb-2 uppercase tracking-wider">Cull Decision</p>
